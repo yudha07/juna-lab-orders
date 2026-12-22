@@ -1153,7 +1153,13 @@
             }
             lucide.createIcons();
         });
-
+         window.renderOrders = renderOrders;
+['searchInput', 'filterStatus', 'filterMaterial', 'filterSource', 'sortBy'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', renderOrders);
+    el.addEventListener('change', renderOrders);
+});
         lucide.createIcons();
     </script>
 </body>
