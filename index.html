@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>juna.lab - Pencatatan Pesanan 3D Printing</title>
+    <!-- Favicon SVG Inline juna.lab -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath d='M50 6 C54 6 58 7.5 61 9.5 L85 24 C90 27 93 32 93 38 L93 74 C93 80 90 85 85 88 L61 102.5 C55 106 45 106 39 102.5 L15 88 C10 85 7 80 7 74 L7 38 C7 32 10 27 15 24 L39 9.5 C42 7.5 46 6 50 6 Z' fill='%23ffffff' stroke='%239c7660' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M42 18 H58 V26 H42 Z' fill='none' stroke='%239c7660' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M44 26 L50 35 L56 26' fill='none' stroke='%239c7660' stroke-width='4' stroke-linejoin='round'/%3E%3Cpolygon points='50,51 74,60 50,69 26,60' fill='%23e2c9b4' stroke='%239c7660' stroke-width='4' stroke-linejoin='round'/%3E%3Cpolygon points='50,43 74,52 50,61 26,52' fill='%23e2c9b4' stroke='%239c7660' stroke-width='4' stroke-linejoin='round'/%3E%3Cpolygon points='50,35 74,44 50,53 26,44' fill='%23e2c9b4' stroke='%239c7660' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M44 68 V79 L32 98 C30 101 32 103 36 103 H64 C68 103 70 101 68 98 L56 79 V68' fill='none' stroke='%239c7660' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom scrollbar untuk tampilan lebih rapi */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+        /* Transisi halus */
+        .modal-transition {
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased transition-colors duration-200">
+
+    <!-- Navbar Header -->
+    <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-11 flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 100 116" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo juna.lab">
+                        <!-- Outline Heksagon Vertikal Membulat -->
+                        <path d="M50 5 C54.5 5 58.5 6.5 62 8.8 L86 24 C91 27.2 94 32.5 94 38.5 L94 77.5 C94 83.5 91 88.8 86 92 L62 107.2 C55 111.5 45 111.5 38 107.2 L14 92 C9 88.8 6 83.5 6 77.5 L6 38.5 C6 32.5 9 27.2 14 24 L38 8.8 C41.5 6.5 45.5 5 50 5 Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" class="text-[#9c7660] dark:text-[#c9a48d]"/>
+                        <!-- Nozzle 3D Printer -->
+                        <path d="M40 16 H60 V25 H40 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" class="text-[#9c7660] dark:text-[#c9a48d]"/>
+                        <path d="M42.5 25 L50 35 L57.5 25" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" class="text-[#9c7660] dark:text-[#c9a48d]"/>
+                        <!-- 3 Lapisan Berlian Isometrik -->
+                        <polygon points="50,51 75,60.5 50,70 25,60.5" fill="#e2c9b4" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round" class="text-[#9c7660] dark:text-[#c9a48d]"/>
+                        <polygon points="50,42.5 75,52 50,61.5 25,52" fill="#e2c9b4" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round" class="text-[#9c7660] dark:text-[#c9a48d]"/>
+                        <polygon points="50,34 75,43.5 50,53 25,43.5" fill="#e2c9b4" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round" class="text-[#9c7660] dark:text-[#c9a48d]"/>
+                        <!-- Labu Erlenmeyer di bawah lapisan -->
+                        <path d="M43 68 V79.5 L31 96.5 C29 99.5 31 102 34.5 102 H65.5 C69 102 71 99.5 69 96.5 L57 79.5 V68" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" class="text-[#9c7660] dark:text-[#c9a48d]"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight leading-none text-[#9c7660] dark:text-[#d6b39d]">juna.lab</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 hidden sm:block">Manajemen Antrian & Pesanan Cetak 3D</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2">
+                <!-- Tombol Theme Toggle -->
+                <button id="themeToggle" title="Ubah Tema Terang/Gelap" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                    <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+
+                <!-- Dropdown Menu Data (Export/Import/Reset) -->
+                <div class="relative">
+                    <button id="dataMenuBtn" class="p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-1.5 text-sm font-medium">
+                        <i data-lucide="database" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Data</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 hidden sm:inline"></i>
+                    </button>
+                    <div id="dataMenuDropdown" class="hidden absolute right-0 mt-2 w-48 rounded-xl bg-white dark:bg-slate-800 shadow-lg border border-slate-200 dark:border-slate-700 py-1.5 z-40">
+                        <button onclick="exportCSV()" class="w-full px-4 py-2 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4 text-emerald-500"></i> Export CSV
+                        </button>
+                        <label class="w-full px-4 py-2 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2 cursor-pointer">
+                            <i data-lucide="upload" class="w-4 h-4 text-blue-500"></i> Import CSV
+                            <input type="file" id="importCsvInput" accept=".csv" class="hidden" onchange="importCSV(event)">
+                        </label>
+                        <div class="my-1 border-t border-slate-200 dark:border-slate-700"></div>
+                        <button onclick="loadDummyDataPrompt()" class="w-full px-4 py-2 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Muat Data Contoh
+                        </button>
+                        <button onclick="confirmClearAll()" class="w-full px-4 py-2 text-left text-sm text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/30 flex items-center gap-2">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i> Hapus Semua Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tombol Tambah Pesanan -->
+                <button onclick="openModal()" class="px-3.5 py-2 sm:px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-sm font-medium shadow-sm shadow-indigo-500/20 flex items-center gap-2 transition">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Pesanan Baru</span>
+                    <span class="sm:hidden">Tambah</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        
+        <!-- 1. Dashboard Ringkasan (Stat Cards) -->
+        <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4" id="statsContainer">
+            <!-- Total Pesanan / Unit -->
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Pesanan</span>
+                    <span class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                    </span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span id="statTotalOrders" class="text-2xl font-bold text-slate-900 dark:text-white">0</span>
+                    <span id="statTotalUnits" class="text-xs font-medium text-slate-500 dark:text-slate-400">/ 0 unit</span>
+                </div>
+            </div>
+
+            <!-- Menunggu / Antrian -->
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Antrian</span>
+                    <span class="p-1.5 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                    </span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span id="statPending" class="text-2xl font-bold text-slate-900 dark:text-white">0</span>
+                    <span class="text-xs text-amber-600 dark:text-amber-400 font-medium">order</span>
+                </div>
+            </div>
+
+            <!-- Sedang Dicetak / Finishing -->
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Proses Cetak</span>
+                    <span class="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                    </span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span id="statInProgress" class="text-2xl font-bold text-slate-900 dark:text-white">0</span>
+                    <span class="text-xs text-blue-600 dark:text-blue-400 font-medium">aktif</span>
+                </div>
+            </div>
+
+            <!-- Selesai / Siap Kirim -->
+            <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Selesai / Kirim</span>
+                    <span class="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    </span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span id="statCompleted" class="text-2xl font-bold text-slate-900 dark:text-white">0</span>
+                    <span class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">siap/terkirim</span>
+                </div>
+            </div>
+
+            <!-- Total Pendapatan -->
+            <div class="col-span-2 lg:col-span-1 bg-indigo-600 text-white p-4 rounded-2xl shadow-sm shadow-indigo-500/20">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-medium text-indigo-100">Total Nilai Order</span>
+                    <span class="p-1.5 rounded-lg bg-white/15 text-white">
+                        <i data-lucide="wallet" class="w-4 h-4"></i>
+                    </span>
+                </div>
+                <div class="truncate">
+                    <span id="statRevenue" class="text-xl sm:text-2xl font-bold">Rp 0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Filter, Search, & Sort Toolbar -->
+        <section class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                <!-- Search Bar -->
+                <div class="md:col-span-4 relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="searchInput" oninput="renderOrders()" placeholder="Cari pelanggan, produk, warna, atau catatan..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white transition">
+                </div>
+
+                <!-- Filter Status -->
+                <div class="md:col-span-2">
+                    <select id="filterStatus" onchange="renderOrders()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <option value="ALL">Semua Status</option>
+                        <option value="Antrian">Antrian</option>
+                        <option value="Sedang Dicetak">Sedang Dicetak</option>
+                        <option value="Finishing">Finishing</option>
+                        <option value="Selesai">Selesai</option>
+                        <option value="Terkirim">Terkirim</option>
+                    </select>
+                </div>
+
+                <!-- Filter Material -->
+                <div class="md:col-span-2">
+                    <select id="filterMaterial" onchange="renderOrders()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <option value="ALL">Semua Material</option>
+                        <option value="PLA">PLA</option>
+                        <option value="PLA+">PLA+</option>
+                        <option value="PETG">PETG</option>
+                        <option value="TPU 95A">TPU 95A</option>
+                        <option value="TPU 85A">TPU 85A</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+
+                <!-- Filter Sumber Order -->
+                <div class="md:col-span-2">
+                    <select id="filterSource" onchange="renderOrders()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <option value="ALL">Semua Sumber</option>
+                        <option value="Shopee">Shopee</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="WhatsApp">WhatsApp</option>
+                        <option value="Langsung">Langsung</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+
+                <!-- Urutkan (Sort) -->
+                <div class="md:col-span-2">
+                    <select id="sortBy" onchange="renderOrders()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <option value="deadline">Deadline Terdekat</option>
+                        <option value="newest">Terbaru Ditambahkan</option>
+                        <option value="status">Berdasarkan Status</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Daftar Pesanan (Tabel Desktop & Kartu Mobile) -->
+        <section id="ordersSection">
+            <!-- Desktop Table View -->
+            <div class="hidden lg:block bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                                <th class="py-3.5 px-4">Pelanggan & Sumber</th>
+                                <th class="py-3.5 px-4">Produk & Spesifikasi</th>
+                                <th class="py-3.5 px-4 w-52">Progres Batch</th>
+                                <th class="py-3.5 px-4">Harga & Deadline</th>
+                                <th class="py-3.5 px-4">Status</th>
+                                <th class="py-3.5 px-4 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody" class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+                            <!-- Diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Mobile / Tablet Card View -->
+            <div id="ordersCardContainer" class="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Diisi oleh JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 mb-3">
+                    <i data-lucide="inbox" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-base font-semibold text-slate-900 dark:text-white">Tidak ada pesanan ditemukan</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">Coba ubah filter pencarian Anda atau tambahkan pesanan 3D printing baru.</p>
+                <button onclick="openModal()" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium inline-flex items-center gap-2 transition">
+                    <i data-lucide="plus" class="w-4 h-4"></i> Tambah Pesanan Pertama
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <p>Data tersimpan otomatis di browser Anda (localStorage).</p>
+            <p>juna.lab &copy; 2026</p>
+        </div>
+    </footer>
+
+    <!-- Modal Form Tambah / Edit Pesanan -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden modal-transition">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <h2 id="modalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Tambah Pesanan Baru</h2>
+                <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Form) -->
+            <form id="orderForm" onsubmit="saveOrder(event)" class="p-6 overflow-y-auto space-y-4">
+                <input type="hidden" id="orderId">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Nama Pelanggan / Akun <span class="text-rose-500">*</span></label>
+                        <input type="text" id="customerName" required placeholder="Contoh: Budi Santoso / @budi_3d" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Sumber Order</label>
+                        <select id="orderSource" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                            <option value="Shopee">Shopee</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="WhatsApp">WhatsApp</option>
+                            <option value="Langsung">Langsung</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Nama Produk / Item <span class="text-rose-500">*</span></label>
+                    <input type="text" id="productName" required placeholder="Contoh: Gantungan Kunci Custom, Stand Raket Padel, Casing" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Material / Filamen</label>
+                        <select id="material" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                            <option value="PLA">PLA</option>
+                            <option value="PLA+">PLA+</option>
+                            <option value="PETG">PETG</option>
+                            <option value="TPU 95A">TPU 95A</option>
+                            <option value="TPU 85A">TPU 85A</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Warna Filamen <span class="text-rose-500">*</span></label>
+                        <input type="text" id="color" required placeholder="Contoh: Hitam Matte, Silk Gold, Putih" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Target Qty <span class="text-rose-500">*</span></label>
+                        <input type="number" id="targetQty" required min="1" value="1" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Sudah Selesai</label>
+                        <input type="number" id="doneQty" min="0" value="0" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                    </div>
+                    <div class="col-span-2">
+                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Estimasi / Harga Total (Rp) <span class="text-rose-500">*</span></label>
+                        <input type="number" id="price" required min="0" step="500" placeholder="50000" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Deadline / Tanggal Kirim <span class="text-rose-500">*</span></label>
+                        <input type="date" id="deadline" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Status</label>
+                        <select id="status" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                            <option value="Antrian">Antrian</option>
+                            <option value="Sedang Dicetak">Sedang Dicetak</option>
+                            <option value="Finishing">Finishing</option>
+                            <option value="Selesai">Selesai</option>
+                            <option value="Terkirim">Terkirim</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Catatan (Infill, Layer Height, File STL, dll)</label>
+                    <textarea id="notes" rows="3" placeholder="Contoh: Layer 0.2mm, infill 20% gyroid, file dari WA..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white resize-none"></textarea>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm shadow-indigo-500/20 transition">
+                        Simpan Pesanan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Kustom (Pengganti confirm()) -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-sm p-6 space-y-4">
+            <div class="flex items-start gap-3">
+                <div class="p-2 rounded-xl bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400">
+                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 id="confirmTitle" class="text-base font-bold text-slate-900 dark:text-white">Konfirmasi</h3>
+                    <p id="confirmMessage" class="text-sm text-slate-500 dark:text-slate-400 mt-1">Apakah Anda yakin?</p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium transition">Batal</button>
+                <button id="confirmActionBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium transition">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        // Konstanta LocalStorage Key
+        const STORAGE_KEY = 'printtrack_3d_orders_v1';
+        const THEME_KEY = 'printtrack_3d_theme';
+
+        // Data Awal / Dummy Realistis untuk Usaha 3D Printing
+        const DUMMY_ORDERS = [
+            {
+                id: 'ORD-' + (Date.now() - 500000),
+                customerName: 'Raka Pratama (@rakapadel)',
+                orderSource: 'Instagram',
+                productName: 'Stand Raket Padel Minimalis',
+                material: 'PETG',
+                color: 'Hitam Matte',
+                targetQty: 6,
+                doneQty: 4,
+                price: 270000,
+                deadline: getRelativeDate(1),
+                status: 'Sedang Dicetak',
+                notes: 'Infill 25% Gyroid, layer 0.2mm. Butuh kuat untuk 2 raket.',
+                createdAt: Date.now() - 500000
+            },
+            {
+                id: 'ORD-' + (Date.now() - 400000),
+                customerName: 'Siti Aisyah',
+                orderSource: 'Shopee',
+                productName: 'Gantungan Kunci Custom Nama Tim',
+                material: 'PLA+',
+                color: 'Biru Royal & Putih',
+                targetQty: 25,
+                doneQty: 0,
+                price: 250000,
+                deadline: getRelativeDate(3),
+                status: 'Antrian',
+                notes: 'Dual color swap di layer ke-11. List nama sudah dikirim via chat Shopee.',
+                createdAt: Date.now() - 400000
+            },
+            {
+                id: 'ORD-' + (Date.now() - 300000),
+                customerName: 'Andi Wijaya (Lab IoT)',
+                orderSource: 'WhatsApp',
+                productName: 'Casing ESP32 + Sensor DHT22',
+                material: 'PETG',
+                color: 'Abu-abu (Grey)',
+                targetQty: 10,
+                doneQty: 10,
+                price: 350000,
+                deadline: getRelativeDate(0),
+                status: 'Finishing',
+                notes: 'Bersihkan support di lubang ventilasi & tes pas baut M3.',
+                createdAt: Date.now() - 300000
+            },
+            {
+                id: 'ORD-' + (Date.now() - 200000),
+                customerName: 'Dina Kartika',
+                orderSource: 'Langsung',
+                productName: 'Bumper / Pelindung Sudut Drone',
+                material: 'TPU 95A',
+                color: 'Oranye Neon',
+                targetQty: 4,
+                doneQty: 4,
+                price: 120000,
+                deadline: getRelativeDate(-1),
+                status: 'Selesai',
+                notes: 'Infill 40%, kecepatan cetak lambat 35mm/s. Sudah dipacking bubble wrap.',
+                createdAt: Date.now() - 200000
+            },
+            {
+                id: 'ORD-' + (Date.now() - 100000),
+                customerName: 'Kopi Senja Makassar',
+                orderSource: 'WhatsApp',
+                productName: 'Holder Tamper & Portafilter 58mm',
+                material: 'PLA+',
+                color: 'Cokelat Kayu (Wood)',
+                targetQty: 2,
+                doneQty: 2,
+                price: 180000,
+                deadline: getRelativeDate(-3),
+                status: 'Terkirim',
+                notes: 'Kirim pakai kurir instan ke Panakkukang.',
+                createdAt: Date.now() - 100000
+            }
+        ];
+
+        // State Aplikasi
+        let orders = [];
+        let confirmCallback = null;
+
+        // Helper: Mendapatkan tanggal relatif (YYYY-MM-DD)
+        function getRelativeDate(daysOffset) {
+            const date = new Date();
+            date.setDate(date.getDate() + daysOffset);
+            return date.toISOString().split('T')[0];
+        }
+
+        // Helper: Format Rupiah
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount || 0);
+        }
+
+        // Helper: Format Tanggal Indonesia
+        function formatDateID(dateStr) {
+            if (!dateStr) return '-';
+            const options = { day: 'numeric', month: 'short', year: 'numeric' };
+            return new Date(dateStr + 'T00:00:00').toLocaleDateString('id-ID', options);
+        }
+
+        // Helper: Warna Badge Status
+        function getStatusStyle(status) {
+            switch (status) {
+                case 'Antrian': return 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border-amber-200 dark:border-amber-800';
+                case 'Sedang Dicetak': return 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300 border-blue-200 dark:border-blue-800';
+                case 'Finishing': return 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300 border-purple-200 dark:border-purple-800';
+                case 'Selesai': return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
+                case 'Terkirim': return 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-300 dark:border-slate-700';
+                default: return 'bg-slate-100 text-slate-700';
+            }
+        }
+
+        // Helper: Warna Badge Sumber Order
+        function getSourceBadge(source) {
+            const colors = {
+                'Shopee': 'text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/50',
+                'Instagram': 'text-pink-600 dark:text-pink-400 bg-pink-50 dark:bg-pink-950/50',
+                'WhatsApp': 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50',
+                'Langsung': 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50',
+                'Lainnya': 'text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800'
+            };
+            return colors[source] || colors['Lainnya'];
+        }
+
+        // Helper: Cek Deadline (Lewat / Hari Ini)
+        function getDeadlineIndicator(dateStr, status) {
+            if (status === 'Selesai' || status === 'Terkirim') return '';
+            const today = new Date().toISOString().split('T')[0];
+            if (dateStr < today) return '<span class="ml-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300">Terlambat</span>';
+            if (dateStr === today) return '<span class="ml-1.5 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">Hari ini</span>';
+            return '';
+        }
+
+        // Inisialisasi Data dari localStorage
+        function loadOrders() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    orders = JSON.parse(saved);
+                } catch (e) {
+                    orders = [];
+                }
+            } else {
+                // Pertama kali dibuka: muat data dummy
+                orders = [...DUMMY_ORDERS];
+                saveToStorage();
+            }
+            renderOrders();
+        }
+
+        function saveToStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+            updateDashboardStats();
+        }
+
+        // Update Dashboard Statistik
+        function updateDashboardStats() {
+            const totalOrders = orders.length;
+            const totalUnits = orders.reduce((sum, o) => sum + (Number(o.targetQty) || 0), 0);
+            const pending = orders.filter(o => o.status === 'Antrian').length;
+            const inProgress = orders.filter(o => o.status === 'Sedang Dicetak' || o.status === 'Finishing').length;
+            const completed = orders.filter(o => o.status === 'Selesai' || o.status === 'Terkirim').length;
+            const revenue = orders.reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+
+            document.getElementById('statTotalOrders').textContent = totalOrders;
+            document.getElementById('statTotalUnits').textContent = `/ ${totalUnits} unit`;
+            document.getElementById('statPending').textContent = pending;
+            document.getElementById('statInProgress').textContent = inProgress;
+            document.getElementById('statCompleted').textContent = completed;
+            document.getElementById('statRevenue').textContent = formatRupiah(revenue);
+        }
+
+        // Render Daftar Pesanan (Desktop Table & Mobile Cards)
+        function renderOrders() {
+            const search = document.getElementById('searchInput').value.toLowerCase().trim();
+            const fStatus = document.getElementById('filterStatus').value;
+            const fMaterial = document.getElementById('filterMaterial').value;
+            const fSource = document.getElementById('filterSource').value;
+            const sortBy = document.getElementById('sortBy').value;
+
+            let filtered = orders.filter(o => {
+                const matchSearch = !search || 
+                    o.customerName.toLowerCase().includes(search) ||
+                    o.productName.toLowerCase().includes(search) ||
+                    o.color.toLowerCase().includes(search) ||
+                    (o.notes && o.notes.toLowerCase().includes(search));
+                const matchStatus = fStatus === 'ALL' || o.status === fStatus;
+                const matchMaterial = fMaterial === 'ALL' || o.material === fMaterial;
+                const matchSource = fSource === 'ALL' || o.orderSource === fSource;
+                return matchSearch && matchStatus && matchMaterial && matchSource;
+            });
+
+            // Pengurutan
+            const statusOrder = { 'Antrian': 1, 'Sedang Dicetak': 2, 'Finishing': 3, 'Selesai': 4, 'Terkirim': 5 };
+            filtered.sort((a, b) => {
+                if (sortBy === 'deadline') return (a.deadline || '9999-12-31').localeCompare(b.deadline || '9999-12-31');
+                if (sortBy === 'newest') return (b.createdAt || 0) - (a.createdAt || 0);
+                if (sortBy === 'status') return (statusOrder[a.status] || 99) - (statusOrder[b.status] || 99);
+                return 0;
+            });
+
+            const tbody = document.getElementById('ordersTableBody');
+            const cardContainer = document.getElementById('ordersCardContainer');
+            const emptyState = document.getElementById('emptyState');
+
+            updateDashboardStats();
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                cardContainer.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            // Render Desktop Table Rows
+            tbody.innerHTML = filtered.map(o => {
+                const target = Math.max(1, Number(o.targetQty) || 1);
+                const done = Math.min(target, Math.max(0, Number(o.doneQty) || 0));
+                const pct = Math.round((done / target) * 100);
+                const barColor = pct === 100 ? 'bg-emerald-500' : 'bg-indigo-600';
+
+                return `
+                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                    <td class="py-3.5 px-4 align-top">
+                        <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(o.customerName)}</div>
+                        <span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-medium ${getSourceBadge(o.orderSource)}">${escapeHtml(o.orderSource)}</span>
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                        <div class="font-medium text-slate-900 dark:text-white">${escapeHtml(o.productName)}</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-center gap-1.5">
+                            <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-medium text-slate-700 dark:text-slate-300">${escapeHtml(o.material)}</span>
+                            <span>•</span>
+                            <span>${escapeHtml(o.color)}</span>
+                        </div>
+                        ${o.notes ? `<p class="text-xs text-slate-400 dark:text-slate-500 mt-1 line-clamp-1" title="${escapeHtml(o.notes)}"><i data-lucide="sticky-note" class="w-3 h-3 inline mr-1"></i>${escapeHtml(o.notes)}</p>` : ''}
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                        <div class="flex items-center justify-between text-xs font-medium mb-1.5">
+                            <span class="text-slate-700 dark:text-slate-300">${done} / ${target} unit</span>
+                            <span class="${pct === 100 ? 'text-emerald-600 dark:text-emerald-400' : 'text-indigo-600 dark:text-indigo-400'}">${pct}%</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mb-2">
+                            <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="updateQty('${o.id}', -1)" ${done <= 0 ? 'disabled' : ''} class="px-2 py-0.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition">-1</button>
+                            <button onclick="updateQty('${o.id}', 1)" ${done >= target ? 'disabled' : ''} class="px-2 py-0.5 text-xs font-medium rounded-lg bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 disabled:opacity-40 transition">+1 Unit</button>
+                        </div>
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                        <div class="font-semibold text-slate-900 dark:text-white">${formatRupiah(o.price)}</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center">
+                            <i data-lucide="calendar" class="w-3 h-3 mr-1"></i>${formatDateID(o.deadline)}${getDeadlineIndicator(o.deadline, o.status)}
+                        </div>
+                    </td>
+                    <td class="py-3.5 px-4 align-top">
+                        <select onchange="quickStatusChange('${o.id}', this.value)" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500 ${getStatusStyle(o.status)}">
+                            ${['Antrian', 'Sedang Dicetak', 'Finishing', 'Selesai', 'Terkirim'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''} class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">${s}</option>`).join('')}
+                        </select>
+                    </td>
+                    <td class="py-3.5 px-4 align-top text-right whitespace-nowrap">
+                        <button onclick="openModal('${o.id}')" title="Edit" class="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition">
+                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="confirmDeleteOrder('${o.id}')" title="Hapus" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/30 transition ml-1">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>
+                </tr>`;
+            }).join('');
+
+            // Render Mobile Cards
+            cardContainer.innerHTML = filtered.map(o => {
+                const target = Math.max(1, Number(o.targetQty) || 1);
+                const done = Math.min(target, Math.max(0, Number(o.doneQty) || 0));
+                const pct = Math.round((done / target) * 100);
+                const barColor = pct === 100 ? 'bg-emerald-500' : 'bg-indigo-600';
+
+                return `
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="font-bold text-slate-900 dark:text-white leading-tight">${escapeHtml(o.customerName)}</div>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium ${getSourceBadge(o.orderSource)}">${escapeHtml(o.orderSource)}</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400 flex items-center">
+                                    <i data-lucide="calendar" class="w-3 h-3 mr-1"></i>${formatDateID(o.deadline)}${getDeadlineIndicator(o.deadline, o.status)}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button onclick="openModal('${o.id}')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                            <button onclick="confirmDeleteOrder('${o.id}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/30"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl space-y-1">
+                        <div class="font-semibold text-sm text-slate-900 dark:text-white">${escapeHtml(o.productName)}</div>
+                        <div class="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2">
+                            <span class="font-medium px-1.5 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600">${escapeHtml(o.material)}</span>
+                            <span>${escapeHtml(o.color)}</span>
+                        </div>
+                        ${o.notes ? `<p class="text-xs text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-200 dark:border-slate-700 mt-1.5">${escapeHtml(o.notes)}</p>` : ''}
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-medium mb-1">
+                            <span class="text-slate-600 dark:text-slate-300">Progres: ${done} / ${target} unit</span>
+                            <span class="${pct === 100 ? 'text-emerald-600 dark:text-emerald-400' : 'text-indigo-600 dark:text-indigo-400'}">${pct}%</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                            <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 pt-1">
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="updateQty('${o.id}', -1)" ${done <= 0 ? 'disabled' : ''} class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-40">-1</button>
+                            <button onclick="updateQty('${o.id}', 1)" ${done >= target ? 'disabled' : ''} class="px-3 py-1.5 text-xs font-medium rounded-lg bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 disabled:opacity-40">+1 Unit</button>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm font-bold text-slate-900 dark:text-white mb-1">${formatRupiah(o.price)}</div>
+                            <select onchange="quickStatusChange('${o.id}', this.value)" class="text-xs font-medium px-2 py-1 rounded-lg border ${getStatusStyle(o.status)}">
+                                ${['Antrian', 'Sedang Dicetak', 'Finishing', 'Selesai', 'Terkirim'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''} class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">${s}</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Update Progres Batch (+1 / -1)
+        function updateQty(id, delta) {
+            const idx = orders.findIndex(o => o.id === id);
+            if (idx === -1) return;
+            const o = orders[idx];
+            const target = Math.max(1, Number(o.targetQty) || 1);
+            let newDone = (Number(o.doneQty) || 0) + delta;
+            if (newDone < 0) newDone = 0;
+            if (newDone > target) newDone = target;
+            o.doneQty = newDone;
+
+            // Otomatis ubah status jika mulai mencetak atau sudah selesai
+            if (newDone === target && o.status !== 'Terkirim' && o.status !== 'Selesai') {
+                o.status = 'Finishing';
+                showToast(`Progres 100%! Status diubah ke Finishing.`);
+            } else if (newDone > 0 && o.status === 'Antrian') {
+                o.status = 'Sedang Dicetak';
+            }
+
+            saveToStorage();
+            renderOrders();
+        }
+
+        // Ubah Status Cepat
+        function quickStatusChange(id, newStatus) {
+            const idx = orders.findIndex(o => o.id === id);
+            if (idx === -1) return;
+            orders[idx].status = newStatus;
+            if ((newStatus === 'Selesai' || newStatus === 'Terkirim') && orders[idx].doneQty < orders[idx].targetQty) {
+                orders[idx].doneQty = orders[idx].targetQty;
+            }
+            saveToStorage();
+            renderOrders();
+            showToast(`Status pesanan diperbarui ke "${newStatus}"`);
+        }
+
+        // Modal Tambah / Edit
+        function openModal(id = null) {
+            const modal = document.getElementById('orderModal');
+            const title = document.getElementById('modalTitle');
+            const form = document.getElementById('orderForm');
+            form.reset();
+
+            if (id) {
+                const o = orders.find(item => item.id === id);
+                if (!o) return;
+                title.textContent = 'Edit Pesanan';
+                document.getElementById('orderId').value = o.id;
+                document.getElementById('customerName').value = o.customerName;
+                document.getElementById('orderSource').value = o.orderSource;
+                document.getElementById('productName').value = o.productName;
+                document.getElementById('material').value = o.material;
+                document.getElementById('color').value = o.color;
+                document.getElementById('targetQty').value = o.targetQty;
+                document.getElementById('doneQty').value = o.doneQty;
+                document.getElementById('price').value = o.price;
+                document.getElementById('deadline').value = o.deadline;
+                document.getElementById('status').value = o.status;
+                document.getElementById('notes').value = o.notes || '';
+            } else {
+                title.textContent = 'Tambah Pesanan Baru';
+                document.getElementById('orderId').value = '';
+                document.getElementById('deadline').value = getRelativeDate(2);
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('orderModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveOrder(e) {
+            e.preventDefault();
+            const id = document.getElementById('orderId').value;
+            const targetQty = Math.max(1, parseInt(document.getElementById('targetQty').value) || 1);
+            const doneQty = Math.min(targetQty, Math.max(0, parseInt(document.getElementById('doneQty').value) || 0));
+
+            const data = {
+                id: id || 'ORD-' + Date.now(),
+                customerName: document.getElementById('customerName').value.trim(),
+                orderSource: document.getElementById('orderSource').value,
+                productName: document.getElementById('productName').value.trim(),
+                material: document.getElementById('material').value,
+                color: document.getElementById('color').value.trim(),
+                targetQty,
+                doneQty,
+                price: parseInt(document.getElementById('price').value) || 0,
+                deadline: document.getElementById('deadline').value,
+                status: document.getElementById('status').value,
+                notes: document.getElementById('notes').value.trim(),
+                createdAt: id ? (orders.find(o => o.id === id)?.createdAt || Date.now()) : Date.now()
+            };
+
+            if (id) {
+                const idx = orders.findIndex(o => o.id === id);
+                if (idx !== -1) orders[idx] = data;
+                showToast('Pesanan berhasil diperbarui');
+            } else {
+                orders.unshift(data);
+                showToast('Pesanan baru ditambahkan');
+            }
+
+            saveToStorage();
+            renderOrders();
+            closeModal();
+        }
+
+        // Konfirmasi Hapus / Reset (Custom Modal)
+        function showConfirm(title, message, callback) {
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmMessage').textContent = message;
+            confirmCallback = callback;
+            const modal = document.getElementById('confirmModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirmModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        }
+
+        document.getElementById('confirmActionBtn').addEventListener('click', () => {
+            if (confirmCallback) confirmCallback();
+            closeConfirmModal();
+        });
+
+        function confirmDeleteOrder(id) {
+            const o = orders.find(item => item.id === id);
+            if (!o) return;
+            showConfirm('Hapus Pesanan', `Hapus pesanan "${o.productName}" dari ${o.customerName}?`, () => {
+                orders = orders.filter(item => item.id !== id);
+                saveToStorage();
+                renderOrders();
+                showToast('Pesanan telah dihapus');
+            });
+        }
+
+        function confirmClearAll() {
+            toggleDataMenu(false);
+            showConfirm('Hapus Semua Data', 'Semua daftar pesanan di browser ini akan dihapus permanen. Lanjutkan?', () => {
+                orders = [];
+                saveToStorage();
+                renderOrders();
+                showToast('Semua data telah dikosongkan');
+            });
+        }
+
+        function loadDummyDataPrompt() {
+            toggleDataMenu(false);
+            showConfirm('Muat Data Contoh', 'Ini akan menambahkan beberapa contoh pesanan 3D printing ke daftar Anda.', () => {
+                const newDummies = DUMMY_ORDERS.map((d, i) => ({ ...d, id: 'ORD-' + (Date.now() + i) }));
+                orders = [...newDummies, ...orders];
+                saveToStorage();
+                renderOrders();
+                showToast('Data contoh berhasil dimuat');
+            });
+        }
+
+        // Export ke CSV
+        function exportCSV() {
+            toggleDataMenu(false);
+            if (orders.length === 0) {
+                showToast('Tidak ada data untuk diekspor');
+                return;
+            }
+            const headers = ['ID', 'Pelanggan', 'Sumber', 'Produk', 'Material', 'Warna', 'TargetQty', 'DoneQty', 'Harga', 'Deadline', 'Status', 'Catatan'];
+            const rows = orders.map(o => [
+                o.id, o.customerName, o.orderSource, o.productName, o.material, o.color,
+                o.targetQty, o.doneQty, o.price, o.deadline, o.status, (o.notes || '').replace(/"/g, '""')
+            ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(','));
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `juna-lab-orders-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File CSV berhasil diunduh');
+        }
+
+        // Import dari CSV
+        function importCSV(event) {
+            toggleDataMenu(false);
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const text = e.target.result;
+                    const lines = text.split(/\r?\n/).filter(l => l.trim());
+                    if (lines.length < 2) throw new Error('File kosong');
+
+                    const imported = [];
+                    for (let i = 1; i < lines.length; i++) {
+                        // Regex sederhana untuk parsing CSV dengan tanda kutip
+                        const cols = lines[i].match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g);
+                        if (!cols || cols.length < 11) continue;
+                        const clean = cols.map(c => c.replace(/^"|"$/g, '').replace(/""/g, '"'));
+                        imported.push({
+                            id: clean[0] || ('ORD-' + Date.now() + i),
+                            customerName: clean[1] || 'Pelanggan',
+                            orderSource: clean[2] || 'Lainnya',
+                            productName: clean[3] || 'Produk 3D',
+                            material: clean[4] || 'PLA',
+                            color: clean[5] || '-',
+                            targetQty: parseInt(clean[6]) || 1,
+                            doneQty: parseInt(clean[7]) || 0,
+                            price: parseInt(clean[8]) || 0,
+                            deadline: clean[9] || getRelativeDate(1),
+                            status: clean[10] || 'Antrian',
+                            notes: clean[11] || '',
+                            createdAt: Date.now() - i
+                        });
+                    }
+                    if (imported.length > 0) {
+                        orders = [...imported, ...orders];
+                        saveToStorage();
+                        renderOrders();
+                        showToast(`${imported.length} pesanan berhasil diimpor!`);
+                    }
+                } catch (err) {
+                    showToast('Gagal membaca file CSV. Pastikan format sesuai.');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        // Toast Notification
+        function showToast(msg) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-medium shadow-lg flex items-center gap-2 pointer-events-auto transition-opacity duration-300';
+            toast.innerHTML = `<i data-lucide="info" class="w-4 h-4 text-indigo-400 dark:text-indigo-600"></i><span>${escapeHtml(msg)}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // XSS Protection Helper
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // Dropdown Menu Data Toggle
+        function toggleDataMenu(show) {
+            const menu = document.getElementById('dataMenuDropdown');
+            if (typeof show === 'boolean') {
+                menu.classList.toggle('hidden', !show);
+            } else {
+                menu.classList.toggle('hidden');
+            }
+        }
+        document.getElementById('dataMenuBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleDataMenu();
+        });
+        document.addEventListener('click', () => toggleDataMenu(false));
+
+        // Dark / Light Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        function applyTheme(isDark) {
+            document.documentElement.classList.toggle('dark', isDark);
+            localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+        }
+        themeToggle.addEventListener('click', () => {
+            applyTheme(!document.documentElement.classList.contains('dark'));
+        });
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            applyTheme(true);
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            loadOrders();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
