@@ -42,10 +42,20 @@
         .modal-transition {
             transition: opacity 0.2s ease, transform 0.2s ease;
         }
+        .bg-studio-grid {
+    background-image: radial-gradient(rgba(156, 118, 96, 0.16) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+.dark .bg-studio-grid {
+    background-image: radial-gradient(rgba(214, 179, 157, 0.11) 1px, transparent 1px);
+}
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased transition-colors duration-200">
-
+<body class="bg-[#f6f3ef] text-stone-800 dark:bg-[#120f0d] dark:text-stone-100 min-h-screen flex flex-col font-sans antialiased transition-colors duration-200 relative overflow-x-hidden">
+<div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full bg-[#e2c9b4]/35 dark:bg-[#9c7660]/15 blur-3xl"></div>
+    <div class="absolute inset-0 bg-studio-grid opacity-50 dark:opacity-30"></div>
+</div>
     <!-- Layar Login Admin -->
     <div id="authScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
         <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-md p-6 sm:p-8 space-y-6">
