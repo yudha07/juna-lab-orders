@@ -58,7 +58,7 @@
 </div>
     <!-- Layar Login Admin -->
     <div id="authScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-md p-6 sm:p-8 space-y-6">
+        <div class="bg-white dark:bg-[#1b1613] rounded-2xl border border-slate-200 dark:border-[#2e2520] shadow-2xl w-full max-w-md p-6 sm:p-8 space-y-6">
             <div class="flex flex-col items-center text-center">
                 <div class="w-12 h-14 flex items-center justify-center mb-3">
                     <svg viewBox="0 0 100 116" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo juna.lab">
@@ -78,11 +78,11 @@
             <form id="loginForm" class="space-y-4">
                 <div>
                     <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Email Admin</label>
-                    <input type="email" id="loginEmail" required autocomplete="email" placeholder="admin@junalab.id" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#9c7660] dark:text-white">
+                    <input type="email" id="loginEmail" required autocomplete="email" placeholder="admin@junalab.id" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-[#9c7660] dark:text-white">
                 </div>
                 <div>
                     <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Password</label>
-                    <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-[#9c7660] dark:text-white">
+                    <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-[#9c7660] dark:text-white">
                 </div>
                 <p id="loginError" class="hidden text-xs text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-xl px-3 py-2"></p>
                 <button type="submit" id="loginSubmitBtn" class="w-full py-2.5 rounded-xl bg-[#9c7660] hover:bg-[#85624e] text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2">
@@ -96,7 +96,7 @@
     <!-- Wrapper Aplikasi Utama (Tampil setelah login) -->
     <div id="appShell" class="hidden flex-1 flex flex-col">
         <!-- Navbar Header -->
-        <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <header class="sticky top-0 z-30 bg-white/80 dark:bg-[#1b1613]/80 backdrop-blur-md border-b border-slate-200 dark:border-[#2e2520]">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
                 <!-- Brand -->
                 <div class="flex items-center gap-3">
@@ -119,22 +119,22 @@
 
                 <!-- Action Buttons -->
                 <div class="flex items-center gap-2">
-                    <span id="userEmailBadge" class="hidden xl:inline-flex items-center px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-slate-800 text-xs text-stone-600 dark:text-slate-300 border border-stone-200 dark:border-slate-700"></span>
+                    <span id="userEmailBadge" class="hidden xl:inline-flex items-center px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-[#261f1b] text-xs text-stone-600 dark:text-slate-300 border border-stone-200 dark:border-[#3a2f29]"></span>
 
                     <!-- Tombol Theme Toggle -->
-                    <button id="themeToggle" title="Ubah Tema Terang/Gelap" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                    <button id="themeToggle" title="Ubah Tema Terang/Gelap" class="p-2 rounded-xl border border-slate-200 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
                         <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
                         <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
                     </button>
 
                     <!-- Dropdown Menu Data (Export/Import/Reset) -->
                     <div class="relative">
-                        <button id="dataMenuBtn" class="p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-1.5 text-sm font-medium">
+                        <button id="dataMenuBtn" class="p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center gap-1.5 text-sm font-medium">
                             <i data-lucide="database" class="w-4 h-4"></i>
                             <span class="hidden sm:inline">Data</span>
                             <i data-lucide="chevron-down" class="w-3.5 h-3.5 hidden sm:inline"></i>
                         </button>
-                        <div id="dataMenuDropdown" class="hidden absolute right-0 mt-2 w-48 rounded-xl bg-white dark:bg-slate-800 shadow-lg border border-slate-200 dark:border-slate-700 py-1.5 z-40">
+                        <div id="dataMenuDropdown" class="hidden absolute right-0 mt-2 w-48 rounded-xl bg-white dark:bg-[#261f1b] shadow-lg border border-slate-200 dark:border-[#3a2f29] py-1.5 z-40">
                             <button onclick="exportCSV()" class="w-full px-4 py-2 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2">
                                 <i data-lucide="download" class="w-4 h-4 text-emerald-500"></i> Export CSV
                             </button>
@@ -142,7 +142,7 @@
                                 <i data-lucide="upload" class="w-4 h-4 text-blue-500"></i> Import CSV
                                 <input type="file" id="importCsvInput" accept=".csv" class="hidden" onchange="importCSV(event)">
                             </label>
-                            <div class="my-1 border-t border-slate-200 dark:border-slate-700"></div>
+                            <div class="my-1 border-t border-slate-200 dark:border-[#3a2f29]"></div>
                             <button onclick="loadDummyDataPrompt()" class="w-full px-4 py-2 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-2">
                                 <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Muat Data Contoh
                             </button>
@@ -160,7 +160,7 @@
                     </button>
 
                     <!-- Tombol Logout -->
-                    <button onclick="logoutUser()" title="Keluar" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+                    <button onclick="logoutUser()" title="Keluar" class="p-2 rounded-xl border border-slate-200 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-slate-600 dark:text-slate-300 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
                         <i data-lucide="log-out" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -171,10 +171,10 @@
         <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
             <!-- 1. Dashboard Ringkasan (Stat Cards) -->
             <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4" id="statsContainer">
-                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="bg-white dark:bg-[#1b1613] p-4 rounded-2xl border border-slate-200 dark:border-[#2e2520] shadow-sm">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Pesanan</span>
-                        <span class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <span class="p-1.5 rounded-lg bg-slate-100 dark:bg-[#261f1b] text-slate-600 dark:text-slate-300">
                             <i data-lucide="layers" class="w-4 h-4"></i>
                         </span>
                     </div>
@@ -184,7 +184,7 @@
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="bg-white dark:bg-[#1b1613] p-4 rounded-2xl border border-slate-200 dark:border-[#2e2520] shadow-sm">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Antrian</span>
                         <span class="p-1.5 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400">
@@ -197,7 +197,7 @@
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="bg-white dark:bg-[#1b1613] p-4 rounded-2xl border border-slate-200 dark:border-[#2e2520] shadow-sm">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Proses Cetak</span>
                         <span class="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
@@ -210,7 +210,7 @@
                     </div>
                 </div>
 
-                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="bg-white dark:bg-[#1b1613] p-4 rounded-2xl border border-slate-200 dark:border-[#2e2520] shadow-sm">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Selesai / Kirim</span>
                         <span class="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400">
@@ -237,15 +237,15 @@
             </section>
 
             <!-- 2. Filter, Search, & Sort Toolbar -->
-            <section class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <section class="bg-white dark:bg-[#1b1613] p-4 rounded-2xl border border-slate-200 dark:border-[#2e2520] shadow-sm space-y-3">
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
                     <div class="md:col-span-4 relative">
                         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="searchInput" oninput="renderOrders()" placeholder="Cari pelanggan, produk, warna, atau catatan..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white transition">
+                        <input type="text" id="searchInput" oninput="renderOrders()" placeholder="Cari pelanggan, produk, warna, atau catatan..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 dark:border-[#3a2f29] bg-[#f6f3ef] dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white transition">
                     </div>
 
                     <div class="md:col-span-2">
-                        <select id="filterStatus" onchange="renderOrders()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <select id="filterStatus" onchange="renderOrders()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-[#3a2f29] bg-[#f6f3ef] dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
                             <option value="ALL">Semua Status</option>
                             <option value="Antrian">Antrian</option>
                             <option value="Sedang Dicetak">Sedang Dicetak</option>
@@ -256,7 +256,7 @@
                     </div>
 
                     <div class="md:col-span-2">
-                        <select id="filterMaterial" onchange="renderOrders()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <select id="filterMaterial" onchange="renderOrders()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-[#3a2f29] bg-[#f6f3ef] dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
                             <option value="ALL">Semua Material</option>
                             <option value="PLA">PLA</option>
                             <option value="PLA+">PLA+</option>
@@ -268,7 +268,7 @@
                     </div>
 
                     <div class="md:col-span-2">
-                        <select id="filterSource" onchange="renderOrders()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <select id="filterSource" onchange="renderOrders()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-[#3a2f29] bg-[#f6f3ef] dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
                             <option value="ALL">Semua Sumber</option>
                             <option value="Shopee">Shopee</option>
                             <option value="Instagram">Instagram</option>
@@ -279,7 +279,7 @@
                     </div>
 
                     <div class="md:col-span-2">
-                        <select id="sortBy" onchange="renderOrders()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <select id="sortBy" onchange="renderOrders()" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-[#3a2f29] bg-[#f6f3ef] dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
                             <option value="deadline">Deadline Terdekat</option>
                             <option value="newest">Terbaru Ditambahkan</option>
                             <option value="status">Berdasarkan Status</option>
@@ -290,11 +290,11 @@
 
             <!-- 3. Daftar Pesanan (Tabel Desktop & Kartu Mobile) -->
             <section id="ordersSection">
-                <div class="hidden lg:block bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div class="hidden lg:block bg-white dark:bg-[#1b1613] rounded-2xl border border-slate-200 dark:border-[#2e2520] shadow-sm overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                                <tr class="border-b border-slate-200 dark:border-[#2e2520] bg-[#f6f3ef]/70 dark:bg-[#261f1b]/50 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                                     <th class="py-3.5 px-4">Pelanggan & Sumber</th>
                                     <th class="py-3.5 px-4">Produk & Spesifikasi</th>
                                     <th class="py-3.5 px-4 w-52">Progres Batch</th>
@@ -310,8 +310,8 @@
 
                 <div id="ordersCardContainer" class="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-                <div id="emptyState" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center">
-                    <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 mb-3">
+                <div id="emptyState" class="hidden bg-white dark:bg-[#1b1613] rounded-2xl border border-slate-200 dark:border-[#2e2520] p-10 text-center">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 dark:bg-[#261f1b] flex items-center justify-center text-slate-400 mb-3">
                         <i data-lucide="inbox" class="w-7 h-7"></i>
                     </div>
                     <h3 class="text-base font-semibold text-slate-900 dark:text-white">Tidak ada pesanan ditemukan</h3>
@@ -324,7 +324,7 @@
         </main>
 
         <!-- Footer -->
-        <footer class="border-t border-slate-200 dark:border-slate-800 py-4 mt-8">
+        <footer class="border-t border-slate-200 dark:border-[#2e2520] py-4 mt-8">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                 <p>Data tersinkronisasi real-time di Firebase Firestore.</p>
                 <p>juna.lab &copy; 2026</p>
@@ -334,8 +334,8 @@
 
     <!-- Modal Form Tambah / Edit Pesanan -->
     <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden modal-transition">
-            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="bg-white dark:bg-[#1b1613] rounded-2xl border border-slate-200 dark:border-[#2e2520] shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden modal-transition">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-[#2e2520] flex items-center justify-between">
                 <h2 id="modalTitle" class="text-lg font-bold text-slate-900 dark:text-white">Tambah Pesanan Baru</h2>
                 <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -348,11 +348,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Nama Pelanggan / Akun <span class="text-rose-500">*</span></label>
-                        <input type="text" id="customerName" required placeholder="Contoh: Budi Santoso / @budi_3d" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <input type="text" id="customerName" required placeholder="Contoh: Budi Santoso / @budi_3d" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Sumber Order</label>
-                        <select id="orderSource" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <select id="orderSource" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
                             <option value="Shopee">Shopee</option>
                             <option value="Instagram">Instagram</option>
                             <option value="WhatsApp">WhatsApp</option>
@@ -364,13 +364,13 @@
 
                 <div>
                     <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Nama Produk / Item <span class="text-rose-500">*</span></label>
-                    <input type="text" id="productName" required placeholder="Contoh: Gantungan Kunci Custom, Stand Raket Padel, Casing" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                    <input type="text" id="productName" required placeholder="Contoh: Gantungan Kunci Custom, Stand Raket Padel, Casing" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Material / Filamen</label>
-                        <select id="material" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <select id="material" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
                             <option value="PLA">PLA</option>
                             <option value="PLA+">PLA+</option>
                             <option value="PETG">PETG</option>
@@ -381,33 +381,33 @@
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Warna Filamen <span class="text-rose-500">*</span></label>
-                        <input type="text" id="color" required placeholder="Contoh: Hitam Matte, Silk Gold, Putih" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <input type="text" id="color" required placeholder="Contoh: Hitam Matte, Silk Gold, Putih" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <div>
                         <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Target Qty <span class="text-rose-500">*</span></label>
-                        <input type="number" id="targetQty" required min="1" value="1" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <input type="number" id="targetQty" required min="1" value="1" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Sudah Selesai</label>
-                        <input type="number" id="doneQty" min="0" value="0" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <input type="number" id="doneQty" min="0" value="0" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
                     </div>
                     <div class="col-span-2">
                         <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Estimasi / Harga Total (Rp) <span class="text-rose-500">*</span></label>
-                        <input type="number" id="price" required min="0" step="500" placeholder="50000" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <input type="number" id="price" required min="0" step="500" placeholder="50000" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Deadline / Tanggal Kirim <span class="text-rose-500">*</span></label>
-                        <input type="date" id="deadline" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <input type="date" id="deadline" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Status</label>
-                        <select id="status" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <select id="status" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
                             <option value="Antrian">Antrian</option>
                             <option value="Sedang Dicetak">Sedang Dicetak</option>
                             <option value="Finishing">Finishing</option>
@@ -419,11 +419,11 @@
 
                 <div>
                     <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Catatan (Infill, Layer Height, File STL, dll)</label>
-                    <textarea id="notes" rows="3" placeholder="Contoh: Layer 0.2mm, infill 20% gyroid, file dari WA..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white resize-none"></textarea>
+                    <textarea id="notes" rows="3" placeholder="Contoh: Layer 0.2mm, infill 20% gyroid, file dari WA..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white resize-none"></textarea>
                 </div>
 
-                <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2">
-                    <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium transition">
+                <div class="pt-4 border-t border-slate-200 dark:border-[#2e2520] flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-[#3a2f29] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium transition">
                         Batal
                     </button>
                     <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm shadow-indigo-500/20 transition">
@@ -436,7 +436,7 @@
 
     <!-- Modal Konfirmasi Kustom -->
     <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-sm p-6 space-y-4">
+        <div class="bg-white dark:bg-[#1b1613] rounded-2xl border border-slate-200 dark:border-[#2e2520] shadow-2xl w-full max-w-sm p-6 space-y-4">
             <div class="flex items-start gap-3">
                 <div class="p-2 rounded-xl bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400">
                     <i data-lucide="alert-triangle" class="w-5 h-5"></i>
@@ -447,7 +447,7 @@
                 </div>
             </div>
             <div class="flex justify-end gap-2 pt-2">
-                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium transition">Batal</button>
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-[#3a2f29] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-medium transition">Batal</button>
                 <button id="confirmActionBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-medium transition">Ya, Lanjutkan</button>
             </div>
         </div>
@@ -590,7 +590,7 @@
                 case 'Sedang Dicetak': return 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300 border-blue-200 dark:border-blue-800';
                 case 'Finishing': return 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300 border-purple-200 dark:border-purple-800';
                 case 'Selesai': return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800';
-                case 'Terkirim': return 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-300 dark:border-slate-700';
+                case 'Terkirim': return 'bg-slate-200 text-slate-700 dark:bg-[#261f1b] dark:text-slate-300 border-slate-300 dark:border-[#3a2f29]';
                 default: return 'bg-slate-100 text-slate-700';
             }
         }
@@ -601,7 +601,7 @@
                 'Instagram': 'text-pink-600 dark:text-pink-400 bg-pink-50 dark:bg-pink-950/50',
                 'WhatsApp': 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50',
                 'Langsung': 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50',
-                'Lainnya': 'text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800'
+                'Lainnya': 'text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-[#261f1b]'
             };
             return colors[source] || colors['Lainnya'];
         }
@@ -690,7 +690,7 @@
                 const barColor = pct === 100 ? 'bg-emerald-500' : 'bg-indigo-600';
 
                 return `
-                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                <tr class="hover:bg-[#f6f3ef]/80 dark:hover:bg-slate-800/40 transition">
                     <td class="py-3.5 px-4 align-top">
                         <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(o.customerName)}</div>
                         <span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-medium ${getSourceBadge(o.orderSource)}">${escapeHtml(o.orderSource)}</span>
@@ -698,7 +698,7 @@
                     <td class="py-3.5 px-4 align-top">
                         <div class="font-medium text-slate-900 dark:text-white">${escapeHtml(o.productName)}</div>
                         <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap items-center gap-1.5">
-                            <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-medium text-slate-700 dark:text-slate-300">${escapeHtml(o.material)}</span>
+                            <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-[#261f1b] font-medium text-slate-700 dark:text-slate-300">${escapeHtml(o.material)}</span>
                             <span>•</span>
                             <span>${escapeHtml(o.color)}</span>
                         </div>
@@ -713,7 +713,7 @@
                             <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
                         </div>
                         <div class="flex items-center gap-1.5">
-                            <button onclick="updateQty('${o.id}', -1)" ${done <= 0 ? 'disabled' : ''} class="px-2 py-0.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition">-1</button>
+                            <button onclick="updateQty('${o.id}', -1)" ${done <= 0 ? 'disabled' : ''} class="px-2 py-0.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-[#3a2f29] hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition">-1</button>
                             <button onclick="updateQty('${o.id}', 1)" ${done >= target ? 'disabled' : ''} class="px-2 py-0.5 text-xs font-medium rounded-lg bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 disabled:opacity-40 transition">+1 Unit</button>
                         </div>
                     </td>
@@ -725,7 +725,7 @@
                     </td>
                     <td class="py-3.5 px-4 align-top">
                         <select onchange="quickStatusChange('${o.id}', this.value)" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500 ${getStatusStyle(o.status)}">
-                            ${['Antrian', 'Sedang Dicetak', 'Finishing', 'Selesai', 'Terkirim'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''} class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">${s}</option>`).join('')}
+                            ${['Antrian', 'Sedang Dicetak', 'Finishing', 'Selesai', 'Terkirim'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''} class="bg-white dark:bg-[#261f1b] text-slate-900 dark:text-white">${s}</option>`).join('')}
                         </select>
                     </td>
                     <td class="py-3.5 px-4 align-top text-right whitespace-nowrap">
@@ -746,7 +746,7 @@
                 const barColor = pct === 100 ? 'bg-emerald-500' : 'bg-indigo-600';
 
                 return `
-                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                <div class="bg-white dark:bg-[#1b1613] p-4 rounded-2xl border border-slate-200 dark:border-[#2e2520] shadow-sm space-y-3">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <div class="font-bold text-slate-900 dark:text-white leading-tight">${escapeHtml(o.customerName)}</div>
@@ -763,13 +763,13 @@
                         </div>
                     </div>
 
-                    <div class="bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl space-y-1">
+                    <div class="bg-[#f6f3ef] dark:bg-[#261f1b]/60 p-3 rounded-xl space-y-1">
                         <div class="font-semibold text-sm text-slate-900 dark:text-white">${escapeHtml(o.productName)}</div>
                         <div class="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2">
                             <span class="font-medium px-1.5 py-0.5 rounded bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600">${escapeHtml(o.material)}</span>
                             <span>${escapeHtml(o.color)}</span>
                         </div>
-                        ${o.notes ? `<p class="text-xs text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-200 dark:border-slate-700 mt-1.5">${escapeHtml(o.notes)}</p>` : ''}
+                        ${o.notes ? `<p class="text-xs text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-200 dark:border-[#3a2f29] mt-1.5">${escapeHtml(o.notes)}</p>` : ''}
                     </div>
 
                     <div>
@@ -784,13 +784,13 @@
 
                     <div class="flex items-center justify-between gap-2 pt-1">
                         <div class="flex items-center gap-1.5">
-                            <button onclick="updateQty('${o.id}', -1)" ${done <= 0 ? 'disabled' : ''} class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-40">-1</button>
+                            <button onclick="updateQty('${o.id}', -1)" ${done <= 0 ? 'disabled' : ''} class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-[#3a2f29] disabled:opacity-40">-1</button>
                             <button onclick="updateQty('${o.id}', 1)" ${done >= target ? 'disabled' : ''} class="px-3 py-1.5 text-xs font-medium rounded-lg bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 disabled:opacity-40">+1 Unit</button>
                         </div>
                         <div class="text-right">
                             <div class="text-sm font-bold text-slate-900 dark:text-white mb-1">${formatRupiah(o.price)}</div>
                             <select onchange="quickStatusChange('${o.id}', this.value)" class="text-xs font-medium px-2 py-1 rounded-lg border ${getStatusStyle(o.status)}">
-                                ${['Antrian', 'Sedang Dicetak', 'Finishing', 'Selesai', 'Terkirim'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''} class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white">${s}</option>`).join('')}
+                                ${['Antrian', 'Sedang Dicetak', 'Finishing', 'Selesai', 'Terkirim'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''} class="bg-white dark:bg-[#261f1b] text-slate-900 dark:text-white">${s}</option>`).join('')}
                             </select>
                         </div>
                     </div>
