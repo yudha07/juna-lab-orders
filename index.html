@@ -380,11 +380,15 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Warna Filamen <span class="text-rose-500">*</span></label>
-                        <div class="flex items-center gap-2">
-                            <input type="color" id="colorPicker" value="#9c7660" title="Pilih swatch warna" class="h-10 w-12 p-1 rounded-xl border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] cursor-pointer shrink-0">
-                            <input type="text" id="color" list="filamentColors" required placeholder="Contoh: Hitam Matte, Silk Gold, Putih" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Warna Filamen (maks. 4, pisahkan koma) <span class="text-rose-500">*</span></label>
+                        <div class="flex items-center gap-1.5 mb-2">
+                            <input type="color" id="colorPicker1" value="#e89ab2" title="Warna 1" class="h-9 w-10 p-0.5 rounded-lg border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] cursor-pointer shrink-0">
+                            <input type="color" id="colorPicker2" value="#fde047" title="Warna 2" class="h-9 w-10 p-0.5 rounded-lg border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] cursor-pointer shrink-0">
+                            <input type="color" id="colorPicker3" value="#f5f5f4" title="Warna 3" class="h-9 w-10 p-0.5 rounded-lg border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] cursor-pointer shrink-0">
+                            <input type="color" id="colorPicker4" value="#9c7660" title="Warna 4" class="h-9 w-10 p-0.5 rounded-lg border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] cursor-pointer shrink-0">
+                            <span class="text-[11px] text-slate-400 dark:text-slate-500 ml-1">Picker otomatis ikut koma</span>
                         </div>
+                        <input type="text" id="color" list="filamentColors" required placeholder="Contoh: matte pink, butter yellow, white" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-[#3a2f29] bg-white dark:bg-[#261f1b] text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white">
                         <datalist id="filamentColors">
                             <option value="Hitam Matte">
                             <option value="Putih">
@@ -495,6 +499,8 @@
         const ordersCollection = collection(db, "orders");
 
         const THEME_KEY = 'printtrack_3d_theme';
+        const PICKER_IDS = ['colorPicker1', 'colorPicker2', 'colorPicker3', 'colorPicker4'];
+        const DEFAULT_PICKERS = ['#e89ab2', '#fde047', '#f5f5f4', '#9c7660'];
 
         const FILAMENT_PRESET_HEX = {
             'hitam matte': '#27272a',
@@ -528,6 +534,14 @@
             'ungu': '#a855f7'
         };
 
+        function splitColors(colorText = '') {
+            return String(colorText || '')
+                .split(/[,&+/]/)
+                .map(s => s.trim())
+                .filter(Boolean)
+                .slice(0, 4);
+        }
+
         function colorToHex(colorText = '', fallbackHex = '') {
             const fb = String(fallbackHex || '').trim();
             if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(fb)) return fb;
@@ -541,15 +555,23 @@
         }
 
         function renderColorSwatch(order) {
-            const hex = colorToHex(order?.color, order?.colorHex);
-            if (hex) {
-                return `<span class="inline-block w-2.5 h-2.5 rounded-full border border-stone-400/50 dark:border-white/30 shrink-0" style="background:${hex}"></span>`;
-            }
-            const lower = String(order?.color || '').toLowerCase();
-            if (lower.includes('translucent') || lower.includes('clear')) {
-                return `<span class="inline-block w-2.5 h-2.5 rounded-full border border-dashed border-stone-400 shrink-0"></span>`;
-            }
-            return '';
+            const parts = splitColors(order?.color);
+            const hexes = Array.isArray(order?.colorHexes) && order.colorHexes.length
+                ? order.colorHexes.slice(0, 4)
+                : parts.map((name, i) => colorToHex(name, i === 0 ? order?.colorHex : ''));
+
+            const dots = hexes.map((hex, i) => {
+                if (hex) {
+                    return `<span class="inline-block w-2.5 h-2.5 rounded-full border border-stone-400/60 dark:border-white/40 shrink-0" style="background:${hex}" title="${escapeHtml(parts[i] || hex)}"></span>`;
+                }
+                const lower = String(parts[i] || '').toLowerCase();
+                if (lower.includes('translucent') || lower.includes('clear')) {
+                    return `<span class="inline-block w-2.5 h-2.5 rounded-full border border-dashed border-stone-400 shrink-0" title="${escapeHtml(parts[i])}"></span>`;
+                }
+                return '';
+            }).filter(Boolean).join('');
+
+            return dots ? `<span class="inline-flex items-center -space-x-1">${dots}</span>` : '';
         }
 
         const DUMMY_ORDERS = [
@@ -561,6 +583,7 @@
                 material: 'PETG',
                 color: 'Hitam Matte',
                 colorHex: '#27272a',
+                colorHexes: ['#27272a'],
                 targetQty: 6,
                 doneQty: 4,
                 price: 270000,
@@ -575,8 +598,9 @@
                 orderSource: 'Shopee',
                 productName: 'Gantungan Kunci Custom Nama Tim',
                 material: 'PLA+',
-                color: 'Biru Royal & Putih',
+                color: 'Biru Royal, Putih',
                 colorHex: '#3b82f6',
+                colorHexes: ['#3b82f6', '#f5f5f4'],
                 targetQty: 25,
                 doneQty: 0,
                 price: 250000,
@@ -593,6 +617,7 @@
                 material: 'PETG',
                 color: 'Abu-abu (Grey)',
                 colorHex: '#78716c',
+                colorHexes: ['#78716c'],
                 targetQty: 10,
                 doneQty: 10,
                 price: 350000,
@@ -609,6 +634,7 @@
                 material: 'TPU 95A',
                 color: 'Oranye Neon',
                 colorHex: '#f97316',
+                colorHexes: ['#f97316'],
                 targetQty: 4,
                 doneQty: 4,
                 price: 120000,
@@ -625,6 +651,7 @@
                 material: 'PLA+',
                 color: 'Cokelat Kayu (Wood)',
                 colorHex: '#854d27',
+                colorHexes: ['#854d27'],
                 targetQty: 2,
                 doneQty: 2,
                 price: 180000,
@@ -923,7 +950,6 @@
             const title = document.getElementById('modalTitle');
             const form = document.getElementById('orderForm');
             const colorInput = document.getElementById('color');
-            const colorPicker = document.getElementById('colorPicker');
             form.reset();
 
             if (id) {
@@ -936,7 +962,15 @@
                 document.getElementById('productName').value = o.productName || '';
                 document.getElementById('material').value = o.material || 'PLA';
                 colorInput.value = o.color || '';
-                colorPicker.value = colorToHex(o.color, o.colorHex) || '#9c7660';
+
+                const parts = splitColors(o.color);
+                PICKER_IDS.forEach((pid, idx) => {
+                    const el = document.getElementById(pid);
+                    if (!el) return;
+                    const savedHex = Array.isArray(o.colorHexes) ? o.colorHexes[idx] : (idx === 0 ? o.colorHex : '');
+                    el.value = colorToHex(parts[idx] || '', savedHex || '') || DEFAULT_PICKERS[idx];
+                });
+
                 document.getElementById('targetQty').value = o.targetQty || 1;
                 document.getElementById('doneQty').value = o.doneQty || 0;
                 document.getElementById('price').value = o.price || 0;
@@ -946,7 +980,10 @@
             } else {
                 title.textContent = 'Tambah Pesanan Baru';
                 document.getElementById('orderId').value = '';
-                colorPicker.value = '#9c7660';
+                PICKER_IDS.forEach((pid, idx) => {
+                    const el = document.getElementById(pid);
+                    if (el) el.value = DEFAULT_PICKERS[idx];
+                });
                 document.getElementById('deadline').value = getRelativeDate(2);
             }
 
@@ -967,7 +1004,11 @@
             const targetQty = Math.max(1, parseInt(document.getElementById('targetQty').value, 10) || 1);
             const doneQty = Math.min(targetQty, Math.max(0, parseInt(document.getElementById('doneQty').value, 10) || 0));
             const colorVal = document.getElementById('color').value.trim();
-            const pickerHex = document.getElementById('colorPicker')?.value || '#9c7660';
+            const parts = splitColors(colorVal);
+            const colorHexes = parts.map((name, idx) => {
+                const el = document.getElementById(PICKER_IDS[idx]);
+                return el ? el.value : (colorToHex(name) || DEFAULT_PICKERS[idx]);
+            });
 
             const existing = orders.find(o => o.id === existingId);
             const payload = {
@@ -976,7 +1017,8 @@
                 productName: document.getElementById('productName').value.trim(),
                 material: document.getElementById('material').value,
                 color: colorVal,
-                colorHex: colorToHex(colorVal, pickerHex) || pickerHex,
+                colorHex: colorHexes[0] || document.getElementById('colorPicker1')?.value || '#9c7660',
+                colorHexes,
                 targetQty,
                 doneQty,
                 price: parseInt(document.getElementById('price').value, 10) || 0,
@@ -1074,7 +1116,8 @@
             }
             const headers = ['ID', 'Pelanggan', 'Sumber', 'Produk', 'Material', 'Warna', 'ColorHex', 'TargetQty', 'DoneQty', 'Harga', 'Deadline', 'Status', 'Catatan'];
             const rows = orders.map(o => [
-                o.id, o.customerName, o.orderSource, o.productName, o.material, o.color, o.colorHex || '',
+                o.id, o.customerName, o.orderSource, o.productName, o.material, o.color,
+                Array.isArray(o.colorHexes) ? o.colorHexes.join('|') : (o.colorHex || ''),
                 o.targetQty, o.doneQty, o.price, o.deadline, o.status, (o.notes || '').replace(/"/g, '""')
             ].map(val => `"${String(val ?? '').replace(/"/g, '""')}"`).join(','));
 
@@ -1110,7 +1153,10 @@
                         const hasHexCol = cols.length >= 13;
                         const offset = hasHexCol ? 1 : 0;
                         const colorText = clean[5] || '-';
-                        const hexVal = hasHexCol ? (clean[6] || '') : '';
+                        const hexRaw = hasHexCol ? (clean[6] || '') : '';
+                        const colorHexes = hexRaw
+                            ? hexRaw.split('|').map(h => h.trim()).filter(h => /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(h)).slice(0, 4)
+                            : [];
                         const docId = clean[0] || ('ORD-' + Date.now() + i);
                         batch.set(doc(db, "orders", docId), {
                             customerName: clean[1] || 'Pelanggan',
@@ -1118,7 +1164,8 @@
                             productName: clean[3] || 'Produk 3D',
                             material: clean[4] || 'PLA',
                             color: colorText,
-                            colorHex: colorToHex(colorText, hexVal) || '',
+                            colorHex: colorHexes[0] || colorToHex(colorText) || '',
+                            colorHexes,
                             targetQty: parseInt(clean[6 + offset], 10) || 1,
                             doneQty: parseInt(clean[7 + offset], 10) || 0,
                             price: parseInt(clean[8 + offset], 10) || 0,
@@ -1191,21 +1238,35 @@
             applyTheme(true);
         }
 
-        // Sinkronisasi Color Picker & Input Warna
-        const colorPickerEl = document.getElementById('colorPicker');
+        // Sinkronisasi Color Picker (1-4) & Input Warna
         const colorInputEl = document.getElementById('color');
-        if (colorPickerEl && colorInputEl) {
-            colorPickerEl.addEventListener('input', () => {
-                const current = colorInputEl.value.trim();
-                if (!current || /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(current)) {
-                    colorInputEl.value = colorPickerEl.value;
-                }
-            });
+        if (colorInputEl) {
             colorInputEl.addEventListener('input', () => {
-                const matched = colorToHex(colorInputEl.value);
-                if (matched) colorPickerEl.value = matched;
+                const parts = splitColors(colorInputEl.value);
+                PICKER_IDS.forEach((pid, idx) => {
+                    const el = document.getElementById(pid);
+                    const matched = parts[idx] ? colorToHex(parts[idx]) : null;
+                    if (el && matched) el.value = matched;
+                });
             });
         }
+
+        PICKER_IDS.forEach((pid, idx) => {
+            const picker = document.getElementById(pid);
+            if (!picker || !colorInputEl) return;
+            picker.addEventListener('input', () => {
+                const current = colorInputEl.value.trim();
+                if (!current) {
+                    colorInputEl.value = picker.value;
+                    return;
+                }
+                const parts = current.split(',').map(s => s.trim()).filter(Boolean);
+                if (idx < parts.length && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(parts[idx])) {
+                    parts[idx] = picker.value;
+                    colorInputEl.value = parts.join(', ');
+                }
+            });
+        });
 
         // Login & Auth State
         const loginForm = document.getElementById('loginForm');
@@ -1271,3 +1332,6 @@
     </script>
 </body>
 </html>
+```[cite: 7, 9]
+
+Setelah *workflow* GitHub Pages selesai, lakukan *hard refresh* (`Cmd + Shift + R`), lalu tes buka pesanan **Ike** dan klik **Simpan Pesanan** agar `colorHexes` tersimpan ke Firestore.
